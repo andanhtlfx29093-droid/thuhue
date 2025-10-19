@@ -1,0 +1,366 @@
+/* Thiết lập chung */
+:root {
+  --primary-color: #ff69b4;
+  --secondary-color: #ffd700;
+  --text-color: #333;
+  --light-color: #fff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --overlay-color: rgba(0, 0, 0, 0.6); /* Mặc định */
+  --star-color: rgba(255, 255, 255, 0.8);
+  --dark-mode-bg: #000000; /* Nền đen sau khi mở quà */
+}
+
+body {
+  font-family: "Dancing Script", cursive, "Times New Roman", serif;
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+
+  /* THAY TÊN ẢNH NỀN LÃNG MẠN CỦA BẠN VÀO ĐÂY */
+  background-image: url("./z7131272600241_3b37804278b3da0ad8fabcde67894f79.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  transition: background-image 1s ease-in-out, background-color 1s ease-in-out; /* Thêm transition */
+}
+
+/* LỚP PHỦ TỐI (DARK OVERLAY) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay-color);
+  z-index: -1;
+  transition: background-color 1s ease-in-out; /* Thêm transition cho overlay */
+}
+
+/* HIỆU ỨNG NỀN SAO RƠI */
+#star-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* Container chính - đã được căn giữa bằng margin */
+#container {
+  text-align: center;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  max-width: 90%;
+  width: 650px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeInSlideUp 1.5s ease-out forwards;
+  border: 2px solid var(--secondary-color);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Lớp phủ đen khi kích hoạt (Sẽ được áp dụng qua JS) */
+.dark-mode-active {
+  background-image: none !important; /* Xóa ảnh nền */
+  background-color: var(--dark-mode-bg) !important;
+}
+.dark-mode-active::before {
+  background-color: var(
+    --dark-mode-bg
+  ) !important; /* Đảm bảo overlay cũng đen */
+}
+
+/* --- PHẦN TIÊU ĐỀ, CARD & NÚT (GIỮ NGUYÊN) --- */
+header {
+  margin-bottom: 25px;
+  color: var(--light-color);
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+}
+
+#main-title {
+  font-size: 4.2em;
+  color: var(--secondary-color);
+  margin: 10px 0;
+  font-weight: bold;
+  animation: heartBeat 2s infinite alternate, glimmer 3s infinite alternate;
+}
+
+#subtitle {
+  font-size: 1.8em;
+  font-style: italic;
+  color: var(--light-color);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.message-card {
+  background-color: var(--card-bg);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+  border: 4px solid var(--primary-color);
+}
+
+.celebration-image {
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  margin-bottom: 25px;
+  object-fit: cover;
+  border: 8px solid var(--secondary-color);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+  transition: all 0.5s ease;
+}
+
+.celebration-image:hover {
+  transform: scale(1.1) rotate(-8deg);
+  box-shadow: 0 0 35px var(--primary-color), 0 0 50px var(--secondary-color);
+}
+
+#greeting-text {
+  font-size: 1.6em;
+  line-height: 1.7;
+  color: var(--text-color);
+  font-weight: 600;
+  animation: glimmer 4s infinite alternate;
+}
+
+.countdown-timer {
+  font-size: 2.2em;
+  margin-top: 25px;
+  color: var(--primary-color);
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+#surprise-button {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+  border: none;
+  padding: 18px 35px;
+  font-size: 1.3em;
+  border-radius: 35px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+#surprise-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+#surprise-button:hover:not(:disabled) {
+  background-color: #ad1457;
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+#surprise-button:hover:not(:disabled)::before {
+  animation: buttonShine 0.7s forwards;
+}
+
+#surprise-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(80%);
+  opacity: 0.7;
+}
+
+footer {
+  margin-top: 30px;
+  color: var(--light-color);
+  font-size: 1.1em;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 1);
+}
+
+/* --- KEYFRAMES & PARTICLES (GIỮ NGUYÊN) --- */
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+  }
+  100% {
+    transform: scale(1.05);
+    color: var(--primary-color);
+    text-shadow: 0 0 15px var(--secondary-color);
+  }
+}
+
+@keyframes fadeInSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glimmer {
+  0% {
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes starFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes buttonShine {
+  0% {
+    width: 0;
+    height: 0;
+    transform: scale(0) translate(-50%, -50%);
+    opacity: 0.4;
+  }
+  50% {
+    width: 300%;
+    height: 300%;
+    transform: scale(1) translate(-50%, -50%);
+    opacity: 0;
+  }
+  100% {
+    width: 300%;
+    height: 300%;
+    transform: scale(1) translate(-50%, -50%);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  box-shadow: 0 0 8px var(--primary-color);
+  transform: rotate(-45deg);
+}
+
+.particle::before,
+.particle::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.particle::before {
+  top: -50%;
+  left: 0;
+}
+
+.particle::after {
+  left: 50%;
+  top: 0;
+}
+
+/* --- HIỆU ỨNG PHÁO HOA (FIREWORKS) BẰNG CSS --- */
+#fireworks-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999; /* Cao hơn nội dung, nhưng thấp hơn trái tim */
+  pointer-events: none; /* Không chặn click */
+}
+
+.firework {
+  position: absolute;
+  width: 0.5px;
+  height: 0.5px;
+  background-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 0 2px var(--secondary-color);
+  animation: fireworkExplosion 1.5s ease-out forwards;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 -15px 0 #fff, 0 15px 0 #fff, -15px 0 0 #fff, 15px 0 0 #fff,
+    -10px -10px 0 #fff, 10px -10px 0 #fff, -10px 10px 0 #fff, 10px 10px 0 #fff;
+  animation: fireworkSparks 0.5s ease-out forwards;
+  transform: scale(0);
+}
+
+@keyframes fireworkExplosion {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+@keyframes fireworkSparks {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
